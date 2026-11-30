@@ -1,6 +1,174 @@
 /* HOAN_THIEN: viết CSS cho bài làm tại đây (hoặc tách thành nhiều tệp CSS nhỏ). */
+* {
+  box-sizing: border-box;
+}
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-family: system-ui, sans-serif;
+  background: #f5f6f8;
   color: #1f2937;
+}
+.hdr {
+  background: #b91c1c;
+  padding: 14px 20px;
+}
+.hdr a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 700;
+}
+.main {
+  max-width: 1080px;
+  margin: 20px auto;
+  padding: 0 16px 40px;
+}
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.top h1 {
+  margin: 0;
+  font-size: 24px;
+}
+.btn-red {
+  background: #b91c1c;
+  color: #fff;
+  border: 0;
+  border-radius: 6px;
+  padding: 8px 14px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn-red:disabled,
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.btn {
+  background: #fff;
+  color: #374151;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 5px 10px;
+  text-decoration: none;
+  cursor: pointer;
+  font-size: 13px;
+}
+.red {
+  color: #dc2626;
+  border-color: #fca5a5;
+}
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.bar input,
+.bar select,
+.f input,
+.f select {
+  padding: 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #fff;
+}
+.bar input {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+.tbl {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  overflow: hidden;
+  font-size: 14px;
+}
+.tbl th,
+.tbl td {
+  padding: 11px 12px;
+  text-align: left;
+  border-bottom: 1px solid #f3f4f6;
+}
+.tbl th {
+  background: #f9fafb;
+}
+.tag {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.green {
+  background: #dcfce7;
+  color: #15803d;
+}
+.gray {
+  background: #e5e7eb;
+  color: #4b5563;
+}
+.acts {
+  display: inline-flex;
+  gap: 6px;
+}
+.box,
+.card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 20px;
+}
+.box {
+  text-align: center;
+}
+.card {
+  max-width: 520px;
+  margin: 0 auto;
+}
+.f {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+.f p {
+  margin: 0;
+  font-size: 12px;
+}
+.pag {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+.toast {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  background: #15803d;
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 6px;
+}
+.bg {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.modal {
+  background: #fff;
+  border-radius: 8px;
+  padding: 20px;
+  width: 100%;
+  max-width: 340px;
 }
