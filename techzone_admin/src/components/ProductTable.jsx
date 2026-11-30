@@ -1,5 +1,6 @@
-import ProductRow from "./ProductRow.jsx";
-export default function ProductTable({ products = [], catmap, onDelete }) {
+import ProductRow from './ProductRow.jsx';
+
+export default function ProductTable({ products = [], categoryMap, onDelete }) {
   return (
     <table data-testid="product-table" className="tbl">
       <thead>
@@ -14,11 +15,11 @@ export default function ProductTable({ products = [], catmap, onDelete }) {
         </tr>
       </thead>
       <tbody>
-        {products.map((p) => (
+        {products.map((product) => (
           <ProductRow
-            key={p.id}
-            product={p}
-            catMap={catmap}
+            key={product.id}
+            product={product}
+            categoryMap={categoryMap}
             onDelete={onDelete}
           />
         ))}

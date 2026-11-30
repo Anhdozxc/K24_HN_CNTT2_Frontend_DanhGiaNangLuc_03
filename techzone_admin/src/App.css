@@ -1,39 +1,55 @@
-/* HOAN_THIEN: viết CSS cho bài làm tại đây (hoặc tách thành nhiều tệp CSS nhỏ). */
 * {
   box-sizing: border-box;
 }
+
+html,
 body {
   margin: 0;
-  font-family: system-ui, sans-serif;
+  padding: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+  font-family: system-ui, -apple-system, sans-serif;
   background: #f5f6f8;
   color: #1f2937;
 }
+
 .hdr {
   background: #b91c1c;
   padding: 14px 20px;
 }
+
 .hdr a {
   color: #fff;
   text-decoration: none;
   font-size: 18px;
   font-weight: 700;
 }
+
 .main {
   max-width: 1080px;
   margin: 20px auto;
   padding: 0 16px 40px;
+  min-width: 0;
 }
+
 .top {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
   margin-bottom: 14px;
 }
+
 .top h1 {
   margin: 0;
   font-size: 24px;
 }
+
 .btn-red {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background: #b91c1c;
   color: #fff;
   border: 0;
@@ -41,45 +57,63 @@ body {
   padding: 8px 14px;
   text-decoration: none;
   cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
 }
+
 .btn-red:disabled,
 .btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
+
 .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background: #fff;
   color: #374151;
   border: 1px solid #d1d5db;
   border-radius: 6px;
-  padding: 5px 10px;
+  padding: 6px 11px;
   text-decoration: none;
   cursor: pointer;
   font-size: 13px;
 }
+
 .red {
   color: #dc2626;
   border-color: #fca5a5;
 }
+
+.out-of-stock {
+  color: #dc2626;
+  font-weight: 600;
+}
+
 .bar {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 14px;
 }
+
 .bar input,
 .bar select,
 .f input,
 .f select {
-  padding: 8px;
+  padding: 8px 10px;
   border: 1px solid #d1d5db;
   border-radius: 6px;
   background: #fff;
-}
-.bar input {
-  flex: 1 1 200px;
+  font-size: 14px;
   min-width: 0;
 }
+
+.bar input {
+  flex: 1 1 220px;
+}
+
 .tbl {
   width: 100%;
   border-collapse: collapse;
@@ -89,33 +123,48 @@ body {
   overflow: hidden;
   font-size: 14px;
 }
+
 .tbl th,
 .tbl td {
   padding: 11px 12px;
   text-align: left;
   border-bottom: 1px solid #f3f4f6;
 }
+
 .tbl th {
   background: #f9fafb;
+  font-weight: 600;
+  color: #374151;
 }
+
+.tbl tbody tr:last-child td {
+  border-bottom: 0;
+}
+
 .tag {
+  display: inline-block;
   padding: 3px 10px;
   border-radius: 999px;
   font-size: 12px;
   font-weight: 600;
+  white-space: nowrap;
 }
+
 .green {
   background: #dcfce7;
   color: #15803d;
 }
+
 .gray {
   background: #e5e7eb;
   color: #4b5563;
 }
+
 .acts {
   display: inline-flex;
   gap: 6px;
 }
+
 .box,
 .card {
   background: #fff;
@@ -123,23 +172,57 @@ body {
   border-radius: 8px;
   padding: 20px;
 }
+
 .box {
   text-align: center;
 }
+
 .card {
   max-width: 520px;
   margin: 0 auto;
 }
+
+.card h1 {
+  margin: 0 0 16px;
+  font-size: 22px;
+}
+
 .f {
   display: flex;
   flex-direction: column;
   gap: 5px;
   margin-bottom: 12px;
 }
-.f p {
+
+.f label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+}
+
+.err {
   margin: 0;
   font-size: 12px;
+  color: #dc2626;
 }
+
+.err-box {
+  background: #fef2f2;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  font-size: 14px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+
 .pag {
   display: flex;
   justify-content: center;
@@ -147,6 +230,7 @@ body {
   gap: 12px;
   margin-top: 14px;
 }
+
 .toast {
   position: fixed;
   right: 16px;
@@ -155,7 +239,10 @@ body {
   color: #fff;
   padding: 10px 14px;
   border-radius: 6px;
+  font-size: 14px;
+  z-index: 50;
 }
+
 .bg {
   position: fixed;
   inset: 0;
@@ -164,11 +251,100 @@ body {
   align-items: center;
   justify-content: center;
   padding: 16px;
+  z-index: 40;
 }
+
 .modal {
   background: #fff;
   border-radius: 8px;
   padding: 20px;
   width: 100%;
-  max-width: 340px;
+  max-width: 360px;
+}
+
+.modal h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.modal p {
+  margin: 0 0 16px;
+  font-size: 14px;
+  color: #4b5563;
+  overflow-wrap: anywhere;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+@media (max-width: 767px) {
+  .main {
+    margin: 14px auto;
+    padding: 0 12px 32px;
+  }
+
+  .bar input,
+  .bar select,
+  .f input,
+  .f select {
+    width: 100%;
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .tbl {
+    display: block;
+    width: 100%;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    overflow: visible;
+  }
+
+  .tbl thead {
+    display: none;
+  }
+
+  .tbl tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .tbl tr {
+    display: block;
+    width: 100%;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 10px 14px;
+  }
+
+  .tbl td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 7px 0;
+    border-bottom: 0;
+    text-align: right;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .tbl td:first-child {
+    font-weight: 600;
+  }
+
+  .tbl td::before {
+    content: attr(data-label);
+    color: #6b7280;
+    font-weight: 500;
+    text-align: left;
+    flex-shrink: 0;
+  }
 }
